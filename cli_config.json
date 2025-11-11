@@ -1,0 +1,11 @@
+{
+  "sendResults": "always",
+  "slackLogLevel": "error",
+  "sendUsingBot": {
+    "channels": ["#invoice-automation-api-result"]
+  },
+  "showInThread": true,
+  "meta": [],
+  "maxNumberOfFailures": 10,
+  "disableUnfurl": true
+}

@@ -1,0 +1,50 @@
+import { faker } from "@faker-js/faker";
+const processENV = process.env.TEST_ENV;
+const env = processENV || "billodev";
+console.log("Test environment is: " + env);
+
+const config = {
+  apiUrl: process.env.STG_API_URL || "",
+  userEmail: process.env.STG_USR_EMAIL || "",
+  userPassword: process.env.STG_USR_PWD || "",
+  apiKey: process.env.STG_API_Key || "",
+  clientId: "9532",
+};
+
+const createClient = {
+  client: {
+    due_days_type: "SETTINGS",
+    bank_name: faker.company.name(),
+    bank_iban: faker.finance.iban({ formatted: true, countryCode: "DE" }),
+    sepa_mandate_date: faker.date.past().toISOString().slice(0, 10),
+    country_code: "DE",
+    net_gross: "SETTINGS",
+    locale: "de_DE",
+    dunning_run: "1",
+    email: `client.test+${faker.string.numeric(5)}@billomat.com`,
+    discount_days_type: "SETTINGS",
+    city: faker.location.city(),
+    phone: faker.phone.number(),
+    reminder_due_days_type: "SETTINGS",
+    street: faker.location.streetAddress(),
+    debitor_account_number: faker.finance.accountNumber(),
+    tax_rule: "COUNTRY",
+    www: faker.internet.url(),
+    fax: faker.phone.number(),
+    bank_account_owner: faker.person.fullName(),
+    id: "",
+    bank_account_number: faker.finance.accountNumber(),
+    sepa_mandate: "",
+    offer_validity_days_type: "SETTINGS",
+    zip: faker.location.zipCode(),
+    name: faker.company.name(),
+    discount_rate_type: "SETTINGS",
+    reduction: String(faker.number.int({ min: 0, max: 10 })),
+    discount_rate: faker.number.int({ min: 1, max: 10 }),
+    bank_number: faker.finance.routingNumber(),
+    note: "Portal-ID: 5c10edf560896533d54c5b14",
+    archived: "0",
+  },
+};
+
+export { config, createClient };
