@@ -1,6 +1,6 @@
-import { faker } from "@faker-js/faker";
+import { fa, faker } from "@faker-js/faker";
 const processENV = process.env.TEST_ENV;
-const env = processENV || "billodev";
+const env = processENV || "Banking-Aifinyo-QA(mambu.aifinyo.qa)";
 console.log("Test environment is: " + env);
 
 const config = {
@@ -47,4 +47,44 @@ const createClient = {
   },
 };
 
-export { config, createClient };
+const mambuClient= 
+  {
+    "firstName": faker.person.firstName(),
+    "lastName": faker.person.lastName(),
+    "crmId": faker.string.uuid(),
+    "principalId": faker.string.uuid(),
+    "streetAddress": faker.location.streetAddress(true),
+    "cityAndZipCode": faker.location.zipCode(),
+    "countryCode": "DE"
+  }
+const paymentOrderClient= 
+  {
+    "firstName": faker.person.firstName(),
+    "lastName": faker.person.lastName(),
+    "crmId": faker.string.uuid(),
+    "principalId": faker.string.uuid(),
+    "streetAddress": faker.location.streetAddress(true),
+    "cityAndZipCode": faker.location.zipCode(),
+    "countryCode": "DE"
+  }
+const paymentOrderCreation = {
+  amount: faker.number.int({ min: 100, max: 100000 }), // Represents 1500.99 Eur
+  reference: `INVOICE-${faker.number.int({ max: 10000 })}`,
+  bank_code: "BNPAFRPPXXX",
+  beneficiary_name: faker.person.fullName(),
+  beneficiary_iban: faker.finance.iban({ formatted: true, countryCode: "DE" }),
+  // Identifiers populated before tests
+  clientEncodedKey: "",
+  crmId: "",
+  clientId: "",
+};
+
+const apiConfig = {
+  config,
+  createClient,
+  mambuClient,
+  paymentOrderClient,
+  paymentOrderCreation,
+};
+
+export default apiConfig;

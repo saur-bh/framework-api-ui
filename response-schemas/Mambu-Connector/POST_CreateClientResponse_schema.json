@@ -1,0 +1,27 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string"
+        },
+        "clientId": {
+            "type": "string"
+        },
+        "clientEncodedKey": {
+            "type": "string"
+        },
+        "accountId": {
+            "type": "string"
+        },
+        "internalAccountId": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "message",
+        "clientId",
+        "clientEncodedKey",
+        "accountId",
+        "internalAccountId"
+    ]
+}

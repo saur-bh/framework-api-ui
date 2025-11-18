@@ -27,6 +27,10 @@ Lightweight API testing framework built on Playwright with typed helpers, fixtur
   - `npm ci` (preferred for locked deps) or `npm install`.
 - Optional: Install browsers if not already installed:
   - `npx playwright install --with-deps`
+ - Environment variables:
+   - Copy `.env.example` to `.env` and fill values: `cp .env.example .env`
+   - Variables: `STG_API_URL`, `STG_USR_EMAIL`, `STG_USR_PWD`, `STG_API_Key`
+   - `.env` is git-ignored; commit only `.env.example`.
 
 ## Running Tests
 
