@@ -1,7 +1,7 @@
 // file-service API testinbg
 import { test } from "../../../../utils/fixtures";
 import { expect } from "../../../../utils/custom-expect";
-import apiConfig from "../../../../api-test.config";
+import apiConfig from "../../../../framework.config";
 import { faker } from "@faker-js/faker";
 import fs from "fs";
 import path from "path";
@@ -39,7 +39,7 @@ test(`Upload file ${filepath}`, async ({ api }) => {
     .postRequest(201);
   const uploadResponseJSON = uploadResponse;
 
-console.log(uploadResponseJSON);
+//console.log(uploadResponseJSON);
 });
 
 });

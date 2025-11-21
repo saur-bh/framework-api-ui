@@ -1,7 +1,7 @@
 import { test } from "../../../../utils/fixtures";
 import { expect } from '@playwright/test';
 import { createClientCurrentAccount } from '../../../../helpers/createClientCurrentAccount';
-import apiConfig from '../../../../api-test.config';
+import apiConfig from '../../../../framework.config';
 
 
 test.beforeAll(async ({ api }) => {

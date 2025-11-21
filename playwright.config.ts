@@ -30,5 +30,12 @@ export default defineConfig({
     {
       name: "api-testing",
     },
+    {
+      name: "banking-ui-testing",
+      testDir: "./tests/ui/banking",
+      use: {
+        ...devices["Desktop Chrome"],
+      },
+    },
   ],
 });

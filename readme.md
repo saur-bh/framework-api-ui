@@ -1,24 +1,27 @@
-# Playwright API Testing Framework
+# Playwright API & UI Testing Framework
 
-Lightweight API testing framework built on Playwright with typed helpers, fixtures, and JSON Schema validation.
+Lightweight testing framework built on Playwright covering API and UI flows with typed helpers, shared fixtures, configurable login, and JSON Schema validation.
 
 ## Overview
 
-- Uses Playwright’s test runner with custom fixtures (`utils/fixtures`) exposing `api`.
+- Uses Playwright’s test runner with custom fixtures (`utils/fixtures`) exposing `api` and an authenticated `page`.
 - HTTP client wrapper (`utils/request-handler`) centralizes headers, auth, and response parsing.
 - Response validation via AJV (`utils/schema-validator`) with schemas under `response-schemas/`.
-- API key authentication via `X-BillomatApiKey` is set automatically from `api-test.config.ts`.
-- Clients API tests in `tests/Clients.spec.ts` cover list, get by id, create, update, and delete flows.
+- API key authentication via `X-BillomatApiKey` is set automatically from `framework.config.ts`.
+- Banking API tests under `tests/api/banking/` include File Service upload and Mambu client/payment order flows.
+- UI tests (e.g., `tests/ui/banking/send-money.spec.ts`) start from a logged-in state via the shared fixture.
 
 ## Project Layout
 
-- `utils/request-handler.ts`: Composable HTTP methods and default headers (`Accept`, `Content-Type`).
-- `utils/fixtures.ts`: Extends Playwright `test` with `api` client and `authToken`.
+- `utils/request-handler.ts`: Composable HTTP methods and default headers; supports normalized multipart uploads.
+- `utils/fixtures.ts`: Extends Playwright `test` with `api`, `config`, and an authenticated `page`.
 - `utils/custom-expect.ts`: Adds `shouldMatchSchema(group, name, [strict])` assertion.
 - `utils/schema-validator.ts`: AJV setup with `ajv-formats` for common formats.
 - `response-schemas/<Group>/<Name>_schema.json`: JSON Schemas used for validation.
-- `tests/Clients.spec.ts`: End-to-end tests for Clients endpoints (GET/POST/PUT/DELETE).
-- `api-test.config.ts`: Environment and base URL configuration for API tests.
+- `tests/api/banking/mambu/ClientCreation.spec.ts`: Create Mambu client.
+- `tests/api/banking/mambu/PaymentOrderCreation.spec.ts`: Create payment order.
+- `tests/api/banking/file-service/file-serviceUpload.spec.ts`: Upload file via File Service.
+- `framework.config.ts`: Environment configuration for API and UI tests, including optional UI login selectors.
 
 ## Setup
 
@@ -29,19 +32,54 @@ Lightweight API testing framework built on Playwright with typed helpers, fixtur
   - `npx playwright install --with-deps`
  - Environment variables:
    - Copy `.env.example` to `.env` and fill values: `cp .env.example .env`
-   - Variables: `STG_API_URL`, `STG_USR_EMAIL`, `STG_USR_PWD`, `STG_API_Key`
+   - Variables: `STG_API_URL`, `STG_UI_URL`, `STG_UI_USR_EMAIL`, `STG_UI_USR_PWD`, `STG_API_Key`, `STG_UI_LANG`
    - `.env` is git-ignored; commit only `.env.example`.
+
+### UI Login Selector Configuration (Per App)
+
+- `framework.config.ts` includes optional `config.uiLogin` to adapt login across apps:
+  - `titleBefore`: expected page title before login.
+  - `titleAfter`: expected page title after login.
+  - `emailLabel`: label text for email/username field.
+  - `passwordLabel`: label text for password field.
+  - `submitButtonName`: visible name of the submit button.
+- Example override:
+
+```ts
+// framework.config.ts
+const config = {
+  // ...env values
+  uiLogin: {
+    titleBefore: 'MyApp - Login',
+    titleAfter: 'MyApp Dashboard',
+    emailLabel: 'Username',
+    passwordLabel: 'Passcode',
+    submitButtonName: 'Log in',
+  },
+};
+```
+
+The page fixture calls `helpers/login.performLogin(page)` and uses these selectors.
+
+### UI Language
+
+- Default UI language is controlled via `config.uiLang` (`framework.config.ts`).
+- Set `STG_UI_LANG` in `.env` (default `en-GB`).
+- The page fixture sets `localStorage['i18nextLng']` before loading the UI so the app renders in the selected language.
 
 ## Running Tests
 
 - Run all tests:
   - `npx playwright test`
 - Run a specific file:
-  - `npx playwright test tests/Clients.spec.ts`
+  - `npx playwright test tests/api/banking/mambu/ClientCreation.spec.ts`
 - Filter by test name:
-  - `npx playwright test -g "Get Clients"`
+  - `npx playwright test -g "Send Money"`
 - View report:
   - `npx playwright show-report`
+ - UI headed mode:
+   - `npx playwright test --headed`
+   - Filter and headed: `npx playwright test tests/ui/banking/send-money.spec.ts -g "Send Money" --headed`
 
 ## Writing Tests
 
@@ -65,17 +103,50 @@ Lightweight API testing framework built on Playwright with typed helpers, fixtur
 
 ## Authentication
 
-- API key-based: the request handler sets `X-BillomatApiKey` from `api-test.config.ts` unless `.clearAuth()` is called.
+- API key-based: the request handler sets `X-BillomatApiKey` from `framework.config.ts` unless `.clearAuth()` is called.
 - To call public endpoints, use `.clearAuth()` to omit the header.
 
 ## Request Handler
 
-- Default headers: `Accept: application/json`, `Content-Type: application/json`.
+- Default headers: `Accept: application/json`, `Content-Type: application/json` (suppressed for multipart).
 - Non-JSON GET responses are handled gracefully (try/catch around `response.json()`).
 - Compose requests fluently:
   - `api.path('/endpoint').headers({...}).body({...}).getRequest(200)`
   - `.params({ format: 'json' })` appends query parameters.
   - `.clearAuth()` removes `X-BillomatApiKey` for the next request.
+
+### Multipart Uploads
+
+- The request handler supports a normalized multipart payload compatible with Playwright.
+- Recommended approach: use buffer for files to avoid stream errors.
+- Example (buffer-based upload with filename and mime type):
+
+```ts
+import fs from 'fs';
+import path from 'path';
+
+const fileBuffer = fs.readFileSync(
+  path.resolve('tests/api/banking/file-service/uploads/withxml.pdf')
+);
+const multipart = {
+  file: {
+    name: 'withxml.pdf',
+    mimeType: 'application/pdf',
+    buffer: fileBuffer,
+  },
+  uploader: 'qa-bot',
+};
+
+const res = await api
+  .path('/files')
+  .headers({})         // no default headers for multipart
+  .clearAuth()         // remove default auth if endpoint is public
+  .multipart(multipart)
+  .postRequest(201);
+```
+
+- If you have a Postman-style `formData` with file options, the helper normalizes it internally.
+- Avoid passing raw `fs.ReadStream` directly to Playwright multipart, as it can error (`stream.on is not a function`).
 
 ## JSON Schema
 
@@ -130,7 +201,7 @@ Lightweight API testing framework built on Playwright with typed helpers, fixtur
 ## Test Data with Faker
 
 - Dynamic test data for creating/updating clients is generated via `@faker-js/faker`.
-- See `api-test.config.ts` for the `createClient` object that uses faker for fields like `email`, `city`, `bank_iban`, etc.
+- See `framework.config.ts` for the `createClient` object that uses faker for fields like `email`, `city`, `bank_iban`, etc.
 - This keeps tests robust and avoids collisions when creating resources.
 
 ## Formatting
@@ -144,66 +215,49 @@ Lightweight API testing framework built on Playwright with typed helpers, fixtur
 
 - Directory and schema names should be descriptive and consistent with endpoint purpose.
 - Prefer `Accept: application/json` on GET; include `Content-Type: application/json` when sending bodies.
-- Keep `Authorization` explicit per test to avoid unintended leakage across requests.
+- Keep auth explicit per test when needed:
+  - `X-BillomatApiKey` is set by default; use `.clearAuth()` for public endpoints.
+  - Override explicitly via `.headers({ X-BillomatApiKey: '...' })` when required.
 
 ## Troubleshooting
 
 - `Unexpected token '<' ... is not valid JSON`: server returned HTML; use `Accept: application/json` and ensure the handler guards JSON parsing.
 - `MISSING_EMAIL` or 400 on auth: ensure `email` and `password` are sent at the top level of the auth payload.
 - 5xx from public endpoints: remove `Authorization` or call `.clearAuth()`.
+ - `ENOENT` reading upload file: ensure the path matches repo layout, e.g., `tests/api/banking/file-service/uploads/withxml.pdf`.
+ - `apiRequestContext.post: stream.on is not a function`: switch to buffer-based multipart payload.
 
 ## License
 
 Apache-2.0
 
-## Slack Integration
+## Optional: Slack Reporting
 
-This repository posts CI results to Slack using a GitHub Actions step that runs the `playwright-slack-report` CLI. The integration is designed to run after tests complete and always post, even on failures.
+Slack reporting is supported via the `playwright-slack-report` CLI, but no GitHub Actions workflow currently exists in this repository.
 
-### How It Works
+### Add a Workflow
 
-- The workflow at `.github/workflows/ci.yml` runs on `push` to `main`, manual `workflow_dispatch`, or as a reusable `workflow_call`.
-- After tests run and artifacts are uploaded, the job executes:
+- Create `.github/workflows/ci.yml` to install deps, run tests, upload artifacts, and then execute:
   - `npx playwright-slack-report --config="${GITHUB_WORKSPACE}/cli_config.json" --json-results="${GITHUB_WORKSPACE}/test-results/results.json"`
-- The CLI uses a Slack Bot token stored as a GitHub Secret to post into the configured channel(s).
-
-### Required Secrets
-
-- `SLACK_BOT_USER_OAUTH_TOKEN`: a Bot User OAuth Token from your Slack App with `chat:write` scope.
-  - Create a Slack App → OAuth & Permissions → install to workspace → copy the Bot token.
-  - Add it in GitHub: Repository Settings → Secrets and variables → Actions → New repository secret.
-- Optional: `SLACK_WEBHOOK_URL`
-  - If you prefer webhook-based posting, you can set a Slack Incoming Webhook URL. The current workflow uses the Bot token via the CLI step; webhook is not required for that path.
+- Add `SLACK_BOT_USER_OAUTH_TOKEN` (Bot token with `chat:write`) in repo Secrets. Optionally, set `SLACK_WEBHOOK_URL` if using webhooks.
 
 ### CLI Configuration
 
-- Config file: `cli_config.json`
-  - `sendResults`: `always` ensures a post is made regardless of pass/fail.
-  - `sendUsingBot.channels`: list of channels to receive the report (e.g., `engineering`).
-  - `showInThread`: when `true`, replies and links are grouped as a thread.
-  - `maxNumberOfFailures`: limit the number of failed tests shown inline.
-  - `disableUnfurl`: avoid Slack unfurling large links in the message.
+- `cli_config.json` should include channels in `sendUsingBot.channels`, set `sendResults: "always"`, and any preferences like `showInThread`.
+### UI Tests: Authenticated Page Fixture
 
-### Customizing the Slack Message
+- UI tests automatically start from an authenticated session via the `page` fixture.
+- Example:
 
-- You can tailor the Slack message using Slack Block Kit. See `helpers/my_custom_layout.ts` for an example block layout function (`generateCustomLayout`) that renders a header and a summary.
-- To implement a fully custom layout with the CLI, consult the `playwright-slack-report` documentation for passing a layout or template. Alternatively, integrate Slack reporting inside tests and call your layout helper directly.
+```ts
+import { test } from '../../../utils/fixtures';
+import { expect } from '../../../utils/custom-expect';
 
-### Triggering CI with Parameters
+test('Send Money', async ({ page }) => {
+  // Already logged in by the fixture
+  await expect(page).toHaveTitle('aifinyo Banking');
+  // Continue your flow...
+});
+```
 
-- The workflow accepts inputs for environment and filters:
-  - `test_env` (default `dev`), `grep` (optional filter), `headed` (`true`/`false`).
-- Manually trigger via GitHub UI (Actions → API ScopeX CI → Run workflow) or using `gh`:
-  - `gh workflow run ci.yml -f test_env=staging -f grep="Smoke" -f headed=true`
-
-### Troubleshooting
-
-- No Slack message appears:
-  - Verify `SLACK_BOT_USER_OAUTH_TOKEN` is set and valid in repo Secrets.
-  - Confirm `cli_config.json` includes at least one valid channel and the bot is a member.
-- "not_in_channel" errors:
-  - Invite the bot to the target channel or use a public channel name.
-- CLI fails with non-zero exit:
-  - Ensure `test-results/results.json` exists; the workflow uploads `test-results` as an artifact and uses this path for the CLI.
-- Duplicate posts:
-  - The workflow disables in-test Slack posting via `SLACK_SEND_RESULTS=off`. If you enable in-test reporting, remove or adjust the CLI step to avoid double posts.
+To customize login locators per app, update `config.uiLogin` in `framework.config.ts`.

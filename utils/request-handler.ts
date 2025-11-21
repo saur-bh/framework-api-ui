@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { APILogger } from "./logger";
 import { test } from "@playwright/test";
-import apiConfig from "../api-test.config";
+import apiConfig from "../framework.config";
 
 export class RequestHandler {
   private request: APIRequestContext;

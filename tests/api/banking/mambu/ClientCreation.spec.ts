@@ -1,6 +1,6 @@
 import { test } from "../../../../utils/fixtures";
 import { expect } from "../../../../utils/custom-expect";
-import apiConfig from "../../../../api-test.config";
+import apiConfig from "../../../../framework.config";
 import { faker } from "@faker-js/faker";
 
  let expeectError = 'firstName may only contain letters, numbers, slashes, hyphens, question marks, colons, parentheses, periods, single quotes, plus signs, and spaces (no leading spaces).';
@@ -12,7 +12,7 @@ test("Create Client", async ({ api }) => {
     .postRequest(201);
   const createdClient = createResponse;
   await expect(createdClient).shouldMatchSchema("Mambu-Connector", "POST_CreateClientResponse");
-    console.log(createdClient);
+  //console.log(createdClient);
 });
 
 // Test Cases for firstName

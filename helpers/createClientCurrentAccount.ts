@@ -1,5 +1,5 @@
 import { RequestHandler } from '../utils/request-handler';
-import apiConfig from '../api-test.config';
+import apiConfig from '../framework.config';
 
 export type CreateClientResponse = {
   message: string;

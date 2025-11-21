@@ -1,14 +1,24 @@
-import { fa, faker } from "@faker-js/faker";
+import {  faker } from "@faker-js/faker";
 const processENV = process.env.TEST_ENV;
-const env = processENV || "Banking-Aifinyo-QA(mambu.aifinyo.qa)";
+const env = processENV || "Banking-Aifinyo-QA";
 console.log("Test environment is: " + env);
 
 const config = {
   apiUrl: process.env.STG_API_URL || "",
-  userEmail: process.env.STG_USR_EMAIL || "",
-  userPassword: process.env.STG_USR_PWD || "",
+  uiUrl: process.env.STG_UI_URL || "",
+  userEmail: process.env.STG_UI_USR_EMAIL || "",
+  userPassword: process.env.STG_UI_USR_PWD || "",
   apiKey: process.env.STG_API_Key || "",
+  uiLang: process.env.STG_UI_LANG || "en-GB",
   clientId: "9532",
+  // Optional UI login selector configuration per app. Override as needed.
+  uiLogin: {
+    titleBefore: "Aifinyo Auth - Sign In",
+    titleAfter: "aifinyo Banking",
+    emailLabel: "Email address",
+    passwordLabel: "Password",
+    submitButtonName: "Sign in",
+  },
 };
 
 const createClient = {

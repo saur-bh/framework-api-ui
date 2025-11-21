@@ -4,7 +4,12 @@
   "main": "index.js",
   "scripts": {
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test-ui": "playwright test --config playwright.config.ts --project banking-ui-testing",
+    "test-ui:headed": "playwright test --config playwright.config.ts --project banking-ui-testing --headed",
+    "test-ui:debug": "playwright test --config playwright.config.ts --project banking-ui-testing --debug",
+    "test-api": "playwright test --config playwright.config.ts --project api-testing"
+
   },
   "keywords": [],
   "author": "",
