@@ -1,5 +1,5 @@
-import { RequestHandler } from '../utils/request-handler';
-import apiConfig from '../framework.config';
+import { RequestHandler } from "../utils/request-handler";
+import apiConfig from "../framework.config";
 
 export type CreateClientResponse = {
   message: string;

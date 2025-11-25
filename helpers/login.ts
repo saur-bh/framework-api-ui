@@ -13,10 +13,10 @@ export async function performLogin(page: Page): Promise<void> {
   const cfg = apiConfig.config;
   const uiLogin: UiLoginConfig | undefined = (cfg as any).uiLogin;
   // Ensure UI language is set via localStorage before any page scripts run
-  const lang = cfg.uiLang || 'en-GB';
+  const lang = cfg.uiLang || "en-GB";
   await page.addInitScript((preferredLang: string) => {
     try {
-      window.localStorage.setItem('i18nextLng', preferredLang);
+      window.localStorage.setItem("i18nextLng", preferredLang);
     } catch {}
   }, lang);
 

@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "crcChecksum": {
+      "type": "string"
+    },
+    "size": {
+      "type": "integer"
+    },
+    "mimetype": {
+      "type": "string"
+    },
+    "directory": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object",
+      "properties": {
+        "documentType": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        }
+      },
+      "required": ["documentType", "context"]
+    },
+    "origin": {
+      "type": "string"
+    },
+    "processing": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["status"]
+    },
+    "resource": {
+      "type": "null"
+    },
+    "presignedUrlGeneratedAt": {
+      "type": "null"
+    },
+    "presignedUrlExpiresAt": {
+      "type": "null"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "webhookSubscriptionUrl": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "crcChecksum",
+    "size",
+    "mimetype",
+    "directory",
+    "tags",
+    "origin",
+    "processing",
+    "resource",
+    "presignedUrlGeneratedAt",
+    "presignedUrlExpiresAt",
+    "createdAt",
+    "updatedAt",
+    "webhookSubscriptionUrl"
+  ]
+}

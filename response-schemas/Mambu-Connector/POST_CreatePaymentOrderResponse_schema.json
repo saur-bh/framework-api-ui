@@ -1,19 +1,15 @@
 {
-    "type": "object",
-    "properties": {
-        "message": {
-            "type": "string"
-        },
-        "id": {
-            "type": "string"
-        },
-        "caseId": {
-            "type": "string"
-        }
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string"
     },
-    "required": [
-        "message",
-        "id",
-        "caseId"
-    ]
+    "id": {
+      "type": "string"
+    },
+    "caseId": {
+      "type": "string"
+    }
+  },
+  "required": ["message", "id", "caseId"]
 }

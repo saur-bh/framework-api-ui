@@ -1,306 +1,304 @@
 {
-    "type": "object",
-    "properties": {
-        "id": {
-            "type": "string"
-        },
-        "created": {
-            "type": "string"
-        },
-        "updated": {
-            "type": "string"
-        },
-        "archived": {
-            "type": "string"
-        },
-        "dig_exclude": {
-            "type": "string"
-        },
-        "facturx_identifier": {
-            "type": "string"
-        },
-        "client_number": {
-            "type": "string"
-        },
-        "number": {
-            "type": "string"
-        },
-        "number_pre": {
-            "type": "string"
-        },
-        "number_length": {
-            "type": "string"
-        },
-        "name": {
-            "type": "string"
-        },
-        "salutation": {
-            "type": "string"
-        },
-        "first_name": {
-            "type": "string"
-        },
-        "last_name": {
-            "type": "string"
-        },
-        "street": {
-            "type": "string"
-        },
-        "zip": {
-            "type": "string"
-        },
-        "city": {
-            "type": "string"
-        },
-        "state": {
-            "type": "string"
-        },
-        "country_code": {
-            "type": "string"
-        },
-        "address": {
-            "type": "string"
-        },
-        "phone": {
-            "type": "string"
-        },
-        "fax": {
-            "type": "string"
-        },
-        "mobile": {
-            "type": "string"
-        },
-        "email": {
-            "type": "string"
-        },
-        "www": {
-            "type": "string"
-        },
-        "tax_number": {
-            "type": "string"
-        },
-        "vat_number": {
-            "type": "string"
-        },
-        "bank_account_owner": {
-            "type": "string"
-        },
-        "bank_number": {
-            "type": "string"
-        },
-        "bank_name": {
-            "type": "string"
-        },
-        "bank_account_number": {
-            "type": "string"
-        },
-        "bank_swift": {
-            "type": "string"
-        },
-        "bank_iban": {
-            "type": "string"
-        },
-        "currency_code": {
-            "type": "string"
-        },
-        "enable_customerportal": {
-            "type": "string"
-        },
-        "seller_identifier": {
-            "type": "string"
-        },
-        "customerportal_url": {
-            "type": "string"
-        },
-        "default_payment_types": {
-            "type": "string"
-        },
-        "sepa_mandate": {
-            "type": "string"
-        },
-        "sepa_mandate_date": {
-            "type": "string"
-        },
-        "locale": {
-            "type": "string"
-        },
-        "tax_rule": {
-            "type": "string"
-        },
-        "net_gross": {
-            "type": "string"
-        },
-        "price_group": {
-            "type": "string"
-        },
-        "debitor_account_number": {
-            "type": "string"
-        },
-        "reduction": {
-            "type": "string"
-        },
-        "discount_rate_type": {
-            "type": "string"
-        },
-        "discount_rate": {
-            "type": "string"
-        },
-        "discount_days_type": {
-            "type": "string"
-        },
-        "discount_days": {
-            "type": "string"
-        },
-        "due_days_type": {
-            "type": "string"
-        },
-        "due_days": {
-            "type": "string"
-        },
-        "reminder_due_days_type": {
-            "type": "string"
-        },
-        "reminder_due_days": {
-            "type": "string"
-        },
-        "offer_validity_days_type": {
-            "type": "string"
-        },
-        "offer_validity_days": {
-            "type": "string"
-        },
-        "dunning_run": {
-            "type": "string"
-        },
-        "note": {
-            "type": "string"
-        },
-        "revenue_gross": {
-            "type": "string"
-        },
-        "revenue_net": {
-            "type": "string"
-        },
-        "customfield": {
-            "type": "string"
-        },
-        "client-property-values": {
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "archived": {
+      "type": "string"
+    },
+    "dig_exclude": {
+      "type": "string"
+    },
+    "facturx_identifier": {
+      "type": "string"
+    },
+    "client_number": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "number_pre": {
+      "type": "string"
+    },
+    "number_length": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "salutation": {
+      "type": "string"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "country_code": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "fax": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "www": {
+      "type": "string"
+    },
+    "tax_number": {
+      "type": "string"
+    },
+    "vat_number": {
+      "type": "string"
+    },
+    "bank_account_owner": {
+      "type": "string"
+    },
+    "bank_number": {
+      "type": "string"
+    },
+    "bank_name": {
+      "type": "string"
+    },
+    "bank_account_number": {
+      "type": "string"
+    },
+    "bank_swift": {
+      "type": "string"
+    },
+    "bank_iban": {
+      "type": "string"
+    },
+    "currency_code": {
+      "type": "string"
+    },
+    "enable_customerportal": {
+      "type": "string"
+    },
+    "seller_identifier": {
+      "type": "string"
+    },
+    "customerportal_url": {
+      "type": "string"
+    },
+    "default_payment_types": {
+      "type": "string"
+    },
+    "sepa_mandate": {
+      "type": "string"
+    },
+    "sepa_mandate_date": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "tax_rule": {
+      "type": "string"
+    },
+    "net_gross": {
+      "type": "string"
+    },
+    "price_group": {
+      "type": "string"
+    },
+    "debitor_account_number": {
+      "type": "string"
+    },
+    "reduction": {
+      "type": "string"
+    },
+    "discount_rate_type": {
+      "type": "string"
+    },
+    "discount_rate": {
+      "type": "string"
+    },
+    "discount_days_type": {
+      "type": "string"
+    },
+    "discount_days": {
+      "type": "string"
+    },
+    "due_days_type": {
+      "type": "string"
+    },
+    "due_days": {
+      "type": "string"
+    },
+    "reminder_due_days_type": {
+      "type": "string"
+    },
+    "reminder_due_days": {
+      "type": "string"
+    },
+    "offer_validity_days_type": {
+      "type": "string"
+    },
+    "offer_validity_days": {
+      "type": "string"
+    },
+    "dunning_run": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "revenue_gross": {
+      "type": "string"
+    },
+    "revenue_net": {
+      "type": "string"
+    },
+    "customfield": {
+      "type": "string"
+    },
+    "client-property-values": {
+      "type": "object",
+      "properties": {
+        "client-property-value": {
+          "type": "array",
+          "items": {
             "type": "object",
             "properties": {
-                "client-property-value": {
-                    "type": "array",
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": "string"
-                            },
-                            "created": {
-                                "type": "string"
-                            },
-                            "updated": {
-                                "type": "string"
-                            },
-                            "client_id": {
-                                "type": "string"
-                            },
-                            "client_property_id": {
-                                "type": "string"
-                            },
-                            "type": {
-                                "type": "string"
-                            },
-                            "name": {
-                                "type": "string"
-                            },
-                            "value": {
-                                "type": "string"
-                            },
-                            "customfield": {
-                                "type": "string"
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "created",
-                            "updated",
-                            "client_id",
-                            "client_property_id",
-                            "type",
-                            "name",
-                            "value",
-                            "customfield"
-                        ]
-                    }
-                }
+              "id": {
+                "type": "string"
+              },
+              "created": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "client_id": {
+                "type": "string"
+              },
+              "client_property_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "customfield": {
+                "type": "string"
+              }
             },
             "required": [
-                "client-property-value"
+              "id",
+              "created",
+              "updated",
+              "client_id",
+              "client_property_id",
+              "type",
+              "name",
+              "value",
+              "customfield"
             ]
+          }
         }
-    },
-    "required": [
-        "id",
-        "created",
-        "updated",
-        "archived",
-        "dig_exclude",
-        "facturx_identifier",
-        "client_number",
-        "number",
-        "number_pre",
-        "number_length",
-        "name",
-        "salutation",
-        "first_name",
-        "last_name",
-        "street",
-        "zip",
-        "city",
-        "state",
-        "country_code",
-        "address",
-        "phone",
-        "fax",
-        "mobile",
-        "email",
-        "www",
-        "tax_number",
-        "vat_number",
-        "bank_account_owner",
-        "bank_number",
-        "bank_name",
-        "bank_account_number",
-        "bank_swift",
-        "bank_iban",
-        "currency_code",
-        "enable_customerportal",
-        "seller_identifier",
-        "customerportal_url",
-        "default_payment_types",
-        "sepa_mandate",
-        "sepa_mandate_date",
-        "locale",
-        "tax_rule",
-        "net_gross",
-        "price_group",
-        "debitor_account_number",
-        "reduction",
-        "discount_rate_type",
-        "discount_rate",
-        "discount_days_type",
-        "discount_days",
-        "due_days_type",
-        "due_days",
-        "reminder_due_days_type",
-        "reminder_due_days",
-        "offer_validity_days_type",
-        "offer_validity_days",
-        "dunning_run",
-        "note",
-        "revenue_gross",
-        "revenue_net",
-        "customfield",
-        "client-property-values"
-    ]
+      },
+      "required": ["client-property-value"]
+    }
+  },
+  "required": [
+    "id",
+    "created",
+    "updated",
+    "archived",
+    "dig_exclude",
+    "facturx_identifier",
+    "client_number",
+    "number",
+    "number_pre",
+    "number_length",
+    "name",
+    "salutation",
+    "first_name",
+    "last_name",
+    "street",
+    "zip",
+    "city",
+    "state",
+    "country_code",
+    "address",
+    "phone",
+    "fax",
+    "mobile",
+    "email",
+    "www",
+    "tax_number",
+    "vat_number",
+    "bank_account_owner",
+    "bank_number",
+    "bank_name",
+    "bank_account_number",
+    "bank_swift",
+    "bank_iban",
+    "currency_code",
+    "enable_customerportal",
+    "seller_identifier",
+    "customerportal_url",
+    "default_payment_types",
+    "sepa_mandate",
+    "sepa_mandate_date",
+    "locale",
+    "tax_rule",
+    "net_gross",
+    "price_group",
+    "debitor_account_number",
+    "reduction",
+    "discount_rate_type",
+    "discount_rate",
+    "discount_days_type",
+    "discount_days",
+    "due_days_type",
+    "due_days",
+    "reminder_due_days_type",
+    "reminder_due_days",
+    "offer_validity_days_type",
+    "offer_validity_days",
+    "dunning_run",
+    "note",
+    "revenue_gross",
+    "revenue_net",
+    "customfield",
+    "client-property-values"
+  ]
 }

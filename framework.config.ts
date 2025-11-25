@@ -1,4 +1,4 @@
-import {  faker } from "@faker-js/faker";
+import { faker } from "@faker-js/faker";
 const processENV = process.env.TEST_ENV;
 const env = processENV || "Banking-Aifinyo-QA";
 console.log("Test environment is: " + env);
@@ -57,26 +57,24 @@ const createClient = {
   },
 };
 
-const mambuClient= 
-  {
-    "firstName": faker.person.firstName(),
-    "lastName": faker.person.lastName(),
-    "crmId": faker.string.uuid(),
-    "principalId": faker.string.uuid(),
-    "streetAddress": faker.location.streetAddress(true),
-    "cityAndZipCode": faker.location.zipCode(),
-    "countryCode": "DE"
-  }
-const paymentOrderClient= 
-  {
-    "firstName": faker.person.firstName(),
-    "lastName": faker.person.lastName(),
-    "crmId": faker.string.uuid(),
-    "principalId": faker.string.uuid(),
-    "streetAddress": faker.location.streetAddress(true),
-    "cityAndZipCode": faker.location.zipCode(),
-    "countryCode": "DE"
-  }
+const mambuClient = {
+  firstName: faker.person.firstName(),
+  lastName: faker.person.lastName(),
+  crmId: faker.string.uuid(),
+  principalId: faker.string.uuid(),
+  streetAddress: faker.location.streetAddress(true),
+  cityAndZipCode: faker.location.zipCode(),
+  countryCode: "DE",
+};
+const paymentOrderClient = {
+  firstName: faker.person.firstName(),
+  lastName: faker.person.lastName(),
+  crmId: faker.string.uuid(),
+  principalId: faker.string.uuid(),
+  streetAddress: faker.location.streetAddress(true),
+  cityAndZipCode: faker.location.zipCode(),
+  countryCode: "DE",
+};
 const paymentOrderCreation = {
   amount: faker.number.int({ min: 100, max: 100000 }), // Represents 1500.99 Eur
   reference: `INVOICE-${faker.number.int({ max: 10000 })}`,

@@ -30,10 +30,10 @@ Lightweight testing framework built on Playwright covering API and UI flows with
   - `npm ci` (preferred for locked deps) or `npm install`.
 - Optional: Install browsers if not already installed:
   - `npx playwright install --with-deps`
- - Environment variables:
-   - Copy `.env.example` to `.env` and fill values: `cp .env.example .env`
-   - Variables: `STG_API_URL`, `STG_UI_URL`, `STG_UI_USR_EMAIL`, `STG_UI_USR_PWD`, `STG_API_Key`, `STG_UI_LANG`
-   - `.env` is git-ignored; commit only `.env.example`.
+- Environment variables:
+  - Copy `.env.example` to `.env` and fill values: `cp .env.example .env`
+  - Variables: `STG_API_URL`, `STG_UI_URL`, `STG_UI_USR_EMAIL`, `STG_UI_USR_PWD`, `STG_API_Key`, `STG_UI_LANG`
+  - `.env` is git-ignored; commit only `.env.example`.
 
 ### UI Login Selector Configuration (Per App)
 
@@ -50,11 +50,11 @@ Lightweight testing framework built on Playwright covering API and UI flows with
 const config = {
   // ...env values
   uiLogin: {
-    titleBefore: 'MyApp - Login',
-    titleAfter: 'MyApp Dashboard',
-    emailLabel: 'Username',
-    passwordLabel: 'Passcode',
-    submitButtonName: 'Log in',
+    titleBefore: "MyApp - Login",
+    titleAfter: "MyApp Dashboard",
+    emailLabel: "Username",
+    passwordLabel: "Passcode",
+    submitButtonName: "Log in",
   },
 };
 ```
@@ -77,9 +77,9 @@ The page fixture calls `helpers/login.performLogin(page)` and uses these selecto
   - `npx playwright test -g "Send Money"`
 - View report:
   - `npx playwright show-report`
- - UI headed mode:
-   - `npx playwright test --headed`
-   - Filter and headed: `npx playwright test tests/ui/banking/send-money.spec.ts -g "Send Money" --headed`
+- UI headed mode:
+  - `npx playwright test --headed`
+  - Filter and headed: `npx playwright test tests/ui/banking/send-money.spec.ts -g "Send Money" --headed`
 
 ## Writing Tests
 
@@ -95,8 +95,8 @@ The page fixture calls `helpers/login.performLogin(page)` and uses these selecto
 
 - Client by ID example (`GET /clients/:id`):
   - `const res = await api.path(
-    \\`/clients/\\${config.clientId}\\`
-    ).params({ format: 'json' }).getRequest(200)`
+\\`/clients/\\${config.clientId}\\`
+).params({ format: 'json' }).getRequest(200)`
   - `const client = res.client`
   - `await expect(client).shouldMatchSchema('Clients', 'GET_Client_By_ID', true)`
   - `expect(client.id).toBe(config.clientId)`
@@ -122,25 +122,25 @@ The page fixture calls `helpers/login.performLogin(page)` and uses these selecto
 - Example (buffer-based upload with filename and mime type):
 
 ```ts
-import fs from 'fs';
-import path from 'path';
+import fs from "fs";
+import path from "path";
 
 const fileBuffer = fs.readFileSync(
-  path.resolve('tests/api/banking/file-service/uploads/withxml.pdf')
+  path.resolve("tests/api/banking/file-service/uploads/withxml.pdf"),
 );
 const multipart = {
   file: {
-    name: 'withxml.pdf',
-    mimeType: 'application/pdf',
+    name: "withxml.pdf",
+    mimeType: "application/pdf",
     buffer: fileBuffer,
   },
-  uploader: 'qa-bot',
+  uploader: "qa-bot",
 };
 
 const res = await api
-  .path('/files')
-  .headers({})         // no default headers for multipart
-  .clearAuth()         // remove default auth if endpoint is public
+  .path("/files")
+  .headers({}) // no default headers for multipart
+  .clearAuth() // remove default auth if endpoint is public
   .multipart(multipart)
   .postRequest(201);
 ```
@@ -224,8 +224,8 @@ const res = await api
 - `Unexpected token '<' ... is not valid JSON`: server returned HTML; use `Accept: application/json` and ensure the handler guards JSON parsing.
 - `MISSING_EMAIL` or 400 on auth: ensure `email` and `password` are sent at the top level of the auth payload.
 - 5xx from public endpoints: remove `Authorization` or call `.clearAuth()`.
- - `ENOENT` reading upload file: ensure the path matches repo layout, e.g., `tests/api/banking/file-service/uploads/withxml.pdf`.
- - `apiRequestContext.post: stream.on is not a function`: switch to buffer-based multipart payload.
+- `ENOENT` reading upload file: ensure the path matches repo layout, e.g., `tests/api/banking/file-service/uploads/withxml.pdf`.
+- `apiRequestContext.post: stream.on is not a function`: switch to buffer-based multipart payload.
 
 ## License
 
@@ -244,18 +244,19 @@ Slack reporting is supported via the `playwright-slack-report` CLI, but no GitHu
 ### CLI Configuration
 
 - `cli_config.json` should include channels in `sendUsingBot.channels`, set `sendResults: "always"`, and any preferences like `showInThread`.
+
 ### UI Tests: Authenticated Page Fixture
 
 - UI tests automatically start from an authenticated session via the `page` fixture.
 - Example:
 
 ```ts
-import { test } from '../../../utils/fixtures';
-import { expect } from '../../../utils/custom-expect';
+import { test } from "../../../utils/fixtures";
+import { expect } from "../../../utils/custom-expect";
 
-test('Send Money', async ({ page }) => {
+test("Send Money", async ({ page }) => {
   // Already logged in by the fixture
-  await expect(page).toHaveTitle('aifinyo Banking');
+  await expect(page).toHaveTitle("aifinyo Banking");
   // Continue your flow...
 });
 ```

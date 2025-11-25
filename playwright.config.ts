@@ -16,14 +16,17 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   workers: 1,
-  reporter: [["list"], ["html"],
-[
+  reporter: [
+    ["list"],
+    ["html"],
+    [
       "./node_modules/playwright-slack-report/dist/src/SlackReporter.js",
       {
         channels: ["#invoice-automation-api-result"], // provide one or more Slack channels
         sendResults: "off", // "always" , "on-failure", "off"
-      },  
-    ],],
+      },
+    ],
+  ],
   use: {},
 
   projects: [

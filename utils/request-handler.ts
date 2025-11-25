@@ -107,12 +107,7 @@ export class RequestHandler {
         this.apiMultipart
           ? (() => {
               const multipartPayload = this.buildMultipartPayload();
-              this.logger.logRequest(
-                "POST",
-                url,
-                headers,
-                multipartPayload,
-              );
+              this.logger.logRequest("POST", url, headers, multipartPayload);
               return { headers, multipart: multipartPayload };
             })()
           : { headers, data: this.apiBody },
@@ -211,8 +206,7 @@ export class RequestHandler {
     // Do not default headers for multipart if none provided
     if (!this.apiMultipart) {
       headers["Accept"] = headers["Accept"] || "application/json";
-      headers["Content-Type"] =
-        headers["Content-Type"] || "application/json";
+      headers["Content-Type"] = headers["Content-Type"] || "application/json";
     }
 
     return headers;
@@ -220,7 +214,8 @@ export class RequestHandler {
 
   private buildMultipartPayload(): Record<string, any> {
     // Support either direct fields or wrapped in { formData: { ... } }
-    const form = (this.apiMultipart as any)?.formData ?? this.apiMultipart ?? {};
+    const form =
+      (this.apiMultipart as any)?.formData ?? this.apiMultipart ?? {};
     const normalized: Record<string, any> = {};
     for (const [key, raw] of Object.entries(form)) {
       if (raw && typeof raw === "object" && (raw as any).value !== undefined) {
