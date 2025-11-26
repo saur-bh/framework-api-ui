@@ -38,6 +38,18 @@ export default defineConfig({
       testDir: "./tests/ui/banking",
       use: {
         ...devices["Desktop Chrome"],
+        // Screenshot configuration
+        screenshot: {
+          mode: "only-on-failure", // Takes screenshot on failure
+          fullPage: true, // Captures full scrollable page
+        },
+        // Video configuration
+        video: {
+          mode: "retain-on-failure", // Records video and keeps it only on failure
+          size: { width: 1280, height: 720 }, // Video dimensions
+        },
+        // Trace configuration (for debugging)
+        trace: "retain-on-failure", // Keeps trace file only on failure
       },
     },
   ],

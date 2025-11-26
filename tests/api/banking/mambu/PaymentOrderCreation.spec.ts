@@ -9,10 +9,10 @@ test.beforeAll(async ({ api }) => {
   apiConfig.paymentOrderCreation.clientEncodedKey = result.clientEncodedKey;
   apiConfig.paymentOrderCreation.clientId = result.clientId;
   apiConfig.paymentOrderCreation.crmId = apiConfig.mambuClient.crmId;
-  console.log(
-    "paymentOrderCreation after setup:",
-    apiConfig.paymentOrderCreation,
-  );
+  //console.log(
+  //  "paymentOrderCreation after setup:",
+  //  apiConfig.paymentOrderCreation,
+  //);
 });
 test("Create payment order", async ({ api }) => {
   const createPaymentOrderResponse = await api

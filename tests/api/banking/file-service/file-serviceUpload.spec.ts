@@ -47,6 +47,6 @@ const testdata = [
       "POST_UploadFileResponse",
     );
 
-    console.log(uploadResponseJSON);
+    //console.log(uploadResponseJSON);
   });
 });

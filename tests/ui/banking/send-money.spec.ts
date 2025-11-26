@@ -1,88 +1,110 @@
 import { test } from "../../../utils/fixtures";
-import { expect } from "../../../utils/custom-expect";
-import path from "path";
 import fs from "fs";
-import { Buffer } from "buffer";
-
-// Resolve generated invoices directory from project root
-let filePath = path.resolve(process.cwd(), "test_invoices");
+import { SendMoneyPage } from "../../page-objects/banking/SendMoneyPage";
+import {
+  SUPPORTED_FILES,
+  INVALID_FILES,
+  EXPECTED_FORM_VALUES,
+  TEST_IBANS,
+  ERROR_MESSAGES,
+  TEST_AMOUNTS,
+  getFilePath,
+} from "../../test-data/banking/send-money.data";
 
 function ensureFixtureExists(file: string) {
   if (!fs.existsSync(file)) {
-    throw new Error(`Missing test fixture: ${file}. Please run python-script/test-invoice.py`);
+    throw new Error(
+      `Missing test fixture: ${file}. Please run python-script/test-invoice.py`,
+    );
   }
 }
 
-test.describe("Send Money Flow", () => {
+test.describe("Send Money Flow - Money Transafer - SEPA start screen ", () => {
+  test.setTimeout(60000);
+
   test("Send Money - Upload file fomat PDF", async ({ page }) => {
-    // The page fixture now logs in automatically; start from the app home
+    const sendMoneyPage = new SendMoneyPage(page);
+    const pdfFile = getFilePath(SUPPORTED_FILES.PDF);
 
-    await expect(page).toHaveTitle("aifinyo Banking");
-
-    await page.getByRole("link", { name: "Transfer" }).click();
-
-    await page
-      .getByRole("dialog", { name: "Send Money" })
-      .waitFor({ state: "visible" });
-    const pdfFile = path.join(filePath, "SUPPORTED_PDF_OK.pdf");
     ensureFixtureExists(pdfFile);
-    await page.locator('input[type="file"]').setInputFiles(pdfFile);
 
-    try {
-      const loader = page.locator(".lucide.lucide-loader-circle").first();
-      await loader.waitFor({ state: "visible", timeout: 30000 });
-
-      await loader.waitFor({ state: "hidden" });
-    } catch (error) {
-      // Loader may be fast; continue
-    }
-await expect(page.getByRole('textbox', { name: 'Amount Amount' })).toHaveValue('1,234.56');
-await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Musterfirma GmbH');
-await expect(page.getByRole('textbox', { name: 'IBAN' })).toHaveValue('DE89 3704 0044 0532 0130 00');
-await expect(page.getByRole('textbox', { name: 'Currency Currency' })).toHaveValue('Euro (EUR)');
-
+    await sendMoneyPage.goto();
+    await sendMoneyPage.openSendMoneyDialog();
+    await sendMoneyPage.uploadFileAndWait(pdfFile);
+    await sendMoneyPage.verifyFormValues(EXPECTED_FORM_VALUES);
   });
 
-   test("Send Money - Upload file size above limit 50MB", async ({ page }) => {
-    // The page fixture now logs in automatically; start from the app home
+  test("Send Money - Upload file size above limit 50MB", async ({ page }) => {
+    const sendMoneyPage = new SendMoneyPage(page);
+    const oversizedFile = getFilePath(INVALID_FILES.OVERSIZED);
 
-    await expect(page).toHaveTitle("aifinyo Banking");
-
-    await page.getByRole("link", { name: "Transfer" }).click();
-
-    await page
-      .getByRole("dialog", { name: "Send Money" })
-      .waitFor({ state: "visible" });
-    const oversizedFile = path.join(filePath, "OVERSIZED_BMP_TOO-LARGE.bmp");
     ensureFixtureExists(oversizedFile);
-    await page.locator('input[type="file"]').setInputFiles(oversizedFile);
-    // Using data-testid is best practice for test automation
-const fileTooLargeError = page
-  .getByTestId('inputFooter-errorContent')
-  .filter({ hasText: 'File too large' });
-await expect(fileTooLargeError).toBeVisible();
-await expect(fileTooLargeError).toContainText('File too large');
 
+    await sendMoneyPage.goto();
+    await sendMoneyPage.openSendMoneyDialog();
+    await sendMoneyPage.uploadFile(oversizedFile);
+    await sendMoneyPage.verifyErrorMessage(ERROR_MESSAGES.FILE_TOO_LARGE);
   });
 
   test("Send Money - Upload file format not supported", async ({ page }) => {
-    // The page fixture now logs in automatically; start from the app home
+    const sendMoneyPage = new SendMoneyPage(page);
+    const unsupportedFile = getFilePath(INVALID_FILES.UNSUPPORTED);
 
-    await expect(page).toHaveTitle("aifinyo Banking");
-
-    await page.getByRole("link", { name: "Transfer" }).click();
-
-    await page
-      .getByRole("dialog", { name: "Send Money" })
-      .waitFor({ state: "visible" });
-    const unsupportedFile = path.join(filePath, "UNSUPPORTED_DOCX_UNSUPPORTED.docx");
     ensureFixtureExists(unsupportedFile);
-    await page.locator('input[type="file"]').setInputFiles(unsupportedFile);
-    // Using data-testid is best practice for test automation
-const fileFormatNotSupportedError = page
-  .getByTestId('inputFooter-errorContent')
-  .filter({ hasText: 'Invalid file type. Allowed formats: .pdf, .jpg, .jpeg, .png, .gif, .webp, .bmp, .tiff, .tif' });
-await expect(fileFormatNotSupportedError).toBeVisible();
-await expect(fileFormatNotSupportedError).toContainText('Invalid file type. Allowed formats: .pdf, .jpg, .jpeg, .png, .gif, .webp, .bmp, .tiff, .tif');
+
+    await sendMoneyPage.goto();
+    await sendMoneyPage.openSendMoneyDialog();
+    await sendMoneyPage.uploadFile(unsupportedFile);
+    await sendMoneyPage.verifyErrorMessage(ERROR_MESSAGES.INVALID_FILE_TYPE);
+  });
+
+  // test other supported file formats = images
+  Object.entries(SUPPORTED_FILES)
+    .filter(([key]) => key !== "PDF")
+    .forEach(([key, fileName]) => {
+      test(`Send Money - Upload file fomat ${key}`, async ({ page }) => {
+        const sendMoneyPage = new SendMoneyPage(page);
+        const fileToUpload = getFilePath(fileName);
+
+        ensureFixtureExists(fileToUpload);
+
+        await sendMoneyPage.goto();
+        await sendMoneyPage.openSendMoneyDialog();
+        await sendMoneyPage.uploadFileAndWait(fileToUpload);
+        await sendMoneyPage.verifyFormValues(EXPECTED_FORM_VALUES);
+      });
+    });
+
+  test("Send Money - SEPA start screen - Transfer amount", async ({ page }) => {
+    const sendMoneyPage = new SendMoneyPage(page);
+
+    await sendMoneyPage.goto();
+    await sendMoneyPage.openSendMoneyDialog();
+
+    // Verify initial error for no IBAN format
+    await sendMoneyPage.verifyErrorMessage(ERROR_MESSAGES.NO_IBAN_FORMAT);
+
+    // Test invalid checksum
+    await sendMoneyPage.fillIbanAndWaitForValidation(
+      TEST_IBANS.INVALID_CHECKSUM,
+    );
+    await sendMoneyPage.verifyErrorMessage(
+      ERROR_MESSAGES.IBAN_CHECKSUM_INCORRECT,
+    );
+
+    // Test missing country code
+    await sendMoneyPage.fillIbanAndWaitForValidation(
+      TEST_IBANS.MISSING_COUNTRY_CODE,
+    );
+    await sendMoneyPage.verifyErrorMessage(ERROR_MESSAGES.COUNTRY_CODE_MISSING);
+
+    // Test transfer limit exceeded
+    await sendMoneyPage.fillIbanAndWaitForValidation(TEST_IBANS.VALID);
+    await sendMoneyPage.fillAmountAndWaitForValidation(
+      TEST_AMOUNTS.EXCEEDS_LIMIT,
+    );
+    await sendMoneyPage.verifyErrorMessage(
+      ERROR_MESSAGES.TRANSFER_LIMIT_EXCEEDED,
+    );
   });
 });
